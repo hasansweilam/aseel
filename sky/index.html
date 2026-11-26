@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aseel's Sky</title>
+<style>
+/* VOICE: hushed, starry, tender — a keepsake you explore with a fingertip
+   IDEA: the sky over Ismailia the morning Aseel was born, where every constellation hides a chapter of her first year
+   PICTURE: the star map itself, full size, with softly pulsing hotspots that turn gold once found
+   COLOUR and TYPE: midnight navy, champagne gold, blush accent; Great Vibes script + Cormorant Garamond, Nunito for small text, Reem Kufi Fun for Arabic
+   LAYOUT: map beside a story panel on wide screens; map then bottom sheet on phones */
+@font-face{font-family:"Cormorant";src:url(fonts/Corm.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Vibes";src:url(fonts/Vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/Nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Reem Kufi Fun";src:url(fonts/Reem.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:dark;--bg:#0b1430;--bg2:#111c3f;--ink:#f6ead8;--gold:#e9c98f;--goldD:#c9a35f;--soft:#b9b3c9;--blush:#f2a7bf;--line:rgba(233,201,143,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#16224a,#0b1430 60%,#070d22);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.script{font-family:Vibes,cursive;font-weight:400;color:var(--gold)}
+.ar{font-family:"Reem Kufi Fun",sans-serif;direction:rtl}
+#bgstars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.shell{position:relative;max-width:1320px;margin:0 auto;padding:clamp(14px,3vw,36px) max(3vw,12px) 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+/* map */
+.mapwrap{position:relative}
+.map{position:relative;aspect-ratio:1/1;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line)}
+.map>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hot{position:absolute;width:11%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
+.hot:before{content:"";position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(233,201,143,.75);animation:pulse 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+.hot:after{content:"";position:absolute;right:16%;top:16%;width:8px;height:8px;border-radius:50%;background:rgba(242,167,191,.95);box-shadow:0 0 12px 3px rgba(242,167,191,.7)}
+.hot.seen:after{background:var(--gold);box-shadow:0 0 14px 4px rgba(233,201,143,.85)}
+.hot.seen:before{border-color:rgba(233,201,143,.35)}
+.hot.on:before{inset:2%;border-width:2px;border-color:var(--gold);animation:none;box-shadow:0 0 30px rgba(233,201,143,.55),inset 0 0 30px rgba(233,201,143,.25);background:rgba(233,201,143,.08)}
+.hot:hover:before{border-color:#fff}
+.hot:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+@keyframes pulse{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.count{font-weight:800;color:var(--soft);font-size:15px}
+.count b{color:var(--gold)}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15)}
+.dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.btn{font:800 15px Nunito;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:46px;cursor:pointer;background:rgba(255,255,255,.06);color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn.gold{background:linear-gradient(180deg,#f0d6a4,#d2ac68);color:#1a1530;border:0}
+.btn:hover{border-color:var(--gold)}
+.btn:focus-visible,.ph:focus-visible,.x:focus-visible{outline:3px solid var(--blush);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.songrow{font-size:13px;color:var(--soft);margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.linkbtn{background:none;border:0;color:var(--gold);font-weight:800;text-decoration:underline;cursor:pointer;padding:0;min-height:30px;font-size:13px}
+/* panel */
+.panel{position:sticky;top:20px;background:linear-gradient(180deg,rgba(22,32,72,.92),rgba(13,21,50,.94));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(8px);max-height:calc(100vh - 40px);overflow:auto}
+.panel .kick{font-size:13px;font-weight:800;color:var(--blush);margin:0 0 4px}
+.panel h2{font-size:clamp(30px,3.4vw,42px);color:#fff}
+.panel .script{font-size:clamp(30px,3.2vw,40px);display:block;margin:2px 0 10px;line-height:1.2}
+.panel p.msg{font-family:Cormorant,Georgia,serif;font-size:21px;line-height:1.45;margin:0 0 16px;color:#f3e8da}
+.fact{border-left:2px solid var(--gold);padding:4px 0 4px 14px;color:var(--soft);font-size:15px;margin:0 0 18px}
+.fact b{color:var(--gold);font-weight:800}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photos.many{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.ph{all:unset;cursor:zoom-in;position:relative;border-radius:12px;overflow:hidden;background:#1b2550;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.ph img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.ph:hover img{transform:scale(1.05)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.intro p{font-family:Cormorant,Georgia,serif;font-size:21px;line-height:1.45;margin:0 0 14px}
+.intro .ar{font-size:24px;color:var(--gold);margin:8px 0 14px}
+.x{display:none;position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font-size:22px;cursor:pointer}
+.fade{animation:fin .5s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.done{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(233,201,143,.12);border:1px solid var(--line);color:var(--gold);font-weight:800;text-align:center}
+footer{position:relative;text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+footer a{color:var(--gold)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,8,22,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:min(92vw,880px);max-height:74vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{font:600 23px Cormorant,serif;margin:14px 0 2px;text-align:center}
+.lb small{color:var(--gold);font-weight:800;font-size:14px}
+.ctl{display:flex;gap:10px;margin-top:14px}
+canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;border-radius:22px 22px 0 0;max-height:72vh;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+ .panel.open{transform:none}
+ .panel.isintro{position:static;transform:none;border-radius:22px;max-height:none;margin-top:4px}
+ .x{display:block}.panel.isintro .x{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bgstars" aria-hidden="true"></canvas>
+<canvas id="conf" aria-hidden="true"></canvas>
+<main class="shell">
+ <div class="mapwrap">
+  <div class="map" id="map"><img src="sky.jpg" alt="Star map of the sky above Ismailia, Egypt, on 26 November 2025 at 10:00 AM, for Aseel"></div>
+  <div class="bar">
+   <div><div class="count"><b id="nSeen">0</b> of <span id="nAll">14</span> constellations found</div><div class="dots" id="dots"></div></div>
+   <div class="btns"><button class="btn gold" id="tour" type="button">&#10022; Take the tour</button><button class="btn" id="song" type="button" aria-pressed="false">&#9835; Music</button></div>
+  </div>
+  <div class="songrow"><span id="songName">Music box: Happy Birthday</span><button class="linkbtn" id="pick" type="button">Use a song from this phone</button><input type="file" id="file" accept="audio/*" hidden></div>
+ </div>
+ <aside class="panel isintro" id="panel" aria-live="polite"><button class="x" id="x" type="button" aria-label="Close">&times;</button><div id="pbody"></div></aside>
+</main>
+<footer>Made for Aseel's first birthday · 26 November 2026 · <a href="../">See her first-year album</a></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+ <img id="lbImg" alt=""><p id="lbCap"></p><small id="lbDate"></small>
+ <div class="ctl"><button class="btn" type="button" id="lp" aria-label="Previous">&#8249;</button><button class="btn" type="button" id="lc">Close</button><button class="btn" type="button" id="ln" aria-label="Next">&#8250;</button></div>
+</div>
+
+<script>
+{
+const P=[
+ ["2025-11","p01","2025-11-26","Day one — the three of us"],
+ ["2025-11","p02","2025-11-26","Lovely Sweetheart, hours old"],
+ ["2025-12","p03","2025-12-26","One month old — eyes wide open"],
+ ["2026-01","p04","2026-01-19","The first real smiles"],
+ ["2026-01","p05","2026-01-23","Cozy and curious"],
+ ["2026-02","p06","2026-02-14","Mama's graduation day — in her own little gown",1],
+ ["2026-02","p07","2026-02-14","Laughing so hard"],
+ ["2026-02","p08","2026-02-14","Giggles with Mama"],
+ ["2026-02","p09","2026-02-14","Best audience in the room"],
+ ["2026-02","p10","2026-02-27","Kicking and grinning",0,1],
+ ["2026-02","p11","2026-02-27","Starfish mode",0,1],
+ ["2026-03","p12","2026-03-24","Out with Mama, matching outfits"],
+ ["2026-04","p13","2026-04-29","Bedtime? Not yet!"],
+ ["2026-05","p14","2026-05-27","Eid eve, in flowers"],
+ ["2026-05","p15","2026-05-27","Eid al-Adha, all three of us"],
+ ["2026-05","p16","2026-05-27","Eid bubbles (not convinced yet)"],
+ ["2026-05","p17","2026-05-27","Sun hat, sunshine smile"],
+ ["2026-06","p18","2026-06-28","Party dress, serious face"],
+ ["2026-06","p19","2026-06-28","…and then the smile"],
+ ["2026-07","p20","2026-07-05","By the river, first teeth showing"],
+ ["2026-07","p21","2026-07-05","Cheek to cheek with Mama"],
+ ["2026-07","p22","2026-07-05","Bow on, golden hour"],
+ ["2026-07","p23","2026-07-05","Fist up for the family selfie",0,1],
+ ["2026-07","p24","2026-07-05","Riverside sunset, all three of us",0,1],
+ ["2026-07","p25","2026-07-11","Train ride in her sun hat"],
+ ["2026-08","p26","2026-08-08","Unicorn swimsuit, beach-ready"],
+ ["2026-08","p27","2026-08-08","Lounger laughs"],
+ ["2026-08","p28","2026-08-08","Family day on the sand"],
+ ["2026-08","p29","2026-08-08","Under the date palms"],
+ ["2026-08","p30","2026-08-09","Sunrise by the sea"],
+ ["2026-08","p31","2026-08-09","Lifted up to meet the sun"],
+ ["2026-08","p32","2026-08-09","Giggles on Mama's lap"],
+ ["2026-08","p33","2026-08-09","Sunglasses? Not on my face"],
+ ["2026-08","p34","2026-08-09","Pink sunglasses, big laughs"],
+ ["2026-08","p35","2026-08-09","Held high under the bougainvillea"],
+ ["2026-08","p36","2026-08-09","Up on Mama's shoulder",0,1],
+ ["2026-08","p37","2026-08-09","Poolside with Mama"],
+ ["2026-08","p38","2026-08-27","Ruffles and big brown eyes"],
+ ["2026-09","p39","2026-09-06","Boat ride on the river"],
+ ["2026-09","p40","2026-09-06","Sailing into the sunset",0,1],
+ ["2026-09","p41","2026-09-13","Standing tall on the sofa"],
+ ["2026-09","p42","2026-09-27","Life is good, and she agrees"],
+ ["2026-10","p43","2026-10-17","All dressed up for an evening party"],
+ ["2026-10","p44","2026-10-24","Train-ride giggles with Mama"],
+ ["2026-10","p45","2026-10-24","Watching the waves with Mama"],
+ ["2026-10","p46","2026-10-24","Beach nap, horse included"],
+ ["2026-10","p47","2026-10-24","By the sea with Baba"],
+ ["2026-10","p48","2026-10-24","Baba's girl, all smiles"],
+ ["2026-11","p49","2026-11-14","Night out in plaid"],
+ ["2026-11","p50","2026-11-15","High above the Nile in Cairo"],
+ ["2026-11","p51","2026-11-15","Lunch date, all three of us"],
+ ["2026-11","p52","2026-11-15","Queen of the patterned chair"]
+];
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+const age=k=>{const [y,m]=k.split("-").map(Number);const n=(y-2025)*12+(m-11);return n===0?"Newborn":n===1?"1 month old":n===12?"One year old":n+" months old"};
+const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return dd+" "+MN[m-1]+" "+y};
+const byId=Object.fromEntries(P.map(p=>[p[1],p]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* x,y in % of the map; name; script title; message; fact; photos */
+const C=[
+ {x:50.6,y:29.5,n:"Ursa Minor & Polaris",t:"Our North Star",m:"At ten o'clock that morning we became three. Since then, every plan, every day and every decision points to you.",f:"<b>Polaris</b> sits almost exactly above Earth's North Pole, so while the whole sky turns, it barely moves. Travellers have steered by it for centuries.",p:["p01","p02","p03","p04"]},
+ {x:35.2,y:27.8,n:"Cassiopeia",t:"Our little queen",m:"Put her in any chair and it becomes a throne. Her Majesty requests cuddles, snacks and a round of applause, please.",f:"<b>Cassiopeia</b> is named after a queen in Greek myth. Its five bright stars make a W that's easy to find.",p:["p52","p51","p50","p49"]},
+ {x:69,y:34.5,n:"Ursa Major",t:"Baba's girl",m:"The Great Bear, for the biggest hugs. Baba's favourite place in the world is wherever Aseel is laughing.",f:"Seven stars of <b>Ursa Major</b> form the Big Dipper. The two at the end of its bowl point straight to Polaris.",p:["p48","p47","p23","p24"]},
+ {x:43,y:40.5,n:"Perseus",t:"Little explorer",m:"Trains, boats, beaches and a trip to Cairo. Twelve months old and already well travelled.",f:"Every August the <b>Perseid</b> meteor shower seems to fly out of Perseus.",p:["p25","p44","p39","p40"]},
+ {x:26,y:39,n:"Andromeda",t:"Princess in party dresses",m:"Eid mornings, family celebrations and an evening party: she never misses a chance to dress up.",f:"<b>Andromeda</b> holds the most distant thing you can see with your own eyes: the Andromeda Galaxy, about 2.5 million light-years away.",p:["p15","p17","p43","p18"]},
+ {x:59,y:48,n:"Auriga & Capella",t:"Her brightest smiles",m:"Gummy grins, first-tooth grins, every-tooth grins. Each one lights up the room more than the last.",f:"<b>Capella</b> is one of the brightest stars in the night sky, and it's really two giant stars circling each other.",p:["p20","p42","p34","p22"]},
+ {x:82.5,y:48,n:"Leo",t:"Brave little lion",m:"In September she stood up tall all by herself, arms out, laughing at how high the world looks from up there.",f:"Leo's brightest star, <b>Regulus</b>, takes its name from the Latin for 'little king'.",p:["p41","p35","p36","p11"]},
+ {x:21.5,y:52.5,n:"Pegasus",t:"The horse on the beach",m:"She met a real horse by the sea in October and slept peacefully right through the whole thing.",f:"<b>Pegasus</b> is the winged horse. Four of its stars make the Great Square of Pegasus.",p:["p46","p45","p47","p44"]},
+ {x:49.5,y:58.5,n:"Taurus & Aldebaran",t:"Those big brown eyes",m:"One look from those eyes and everyone in the room does exactly what she wants.",f:"<b>Aldebaran</b> is an Arabic name, al-Dabarān, 'the follower', because it follows the Pleiades across the sky. It's the bright orange eye of the bull.",p:["p19","p38","p49","p13"]},
+ {x:37,y:63.5,n:"Aries",t:"Springtime",m:"March and April brought sunshine, outings with Mama and a whole lot of giggling at bedtime.",f:"About 2,000 years ago the Sun entered <b>Aries</b> at the start of spring, which is why it comes first in the zodiac.",p:["p12","p13","p14","p10"]},
+ {x:23,y:67.5,n:"Pisces",t:"Sunrise by the sea",m:"August mornings by the water: lifted up to meet the sun, toes on the lounger, sea breeze in her hair.",f:"<b>Pisces</b> is two fish tied together by a cord, swimming in opposite directions.",p:["p31","p30","p26","p28"]},
+ {x:61.5,y:68.5,n:"Gemini",t:"Mama & Aseel",m:"Two of a kind. She came to Mama's graduation in her own little gown, and they've matched ever since.",f:"<b>Castor and Pollux</b> are the twins. Pollux is actually the brighter of the two.",p:["p06","p08","p21","p32"]},
+ {x:78.5,y:63.5,n:"Cancer",t:"Our beach crab",m:"Happiest when she's sitting on a striped lounger with sand nearby and pink sunglasses in her hand.",f:"<b>Cancer</b> is faint, but it hides the Beehive Cluster, hundreds of stars you can see with binoculars.",p:["p33","p27","p37","p29"]},
+ {x:76.5,y:74.5,n:"Hydra",t:"365 days of Aseel",m:"Hydra is the longest constellation in the sky, so it gets the longest story: her whole first year, one photo for every month.",f:"<b>Hydra</b> is the largest of all 88 constellations, stretching more than a quarter of the way across the sky.",p:["p02","p03","p04","p08","p12","p13","p17","p19","p20","p27","p42","p44","p52"],many:1}
+];
+const thumb=id=>"img/t/"+id+".jpg",full=id=>"img/"+id+".jpg";
+$("nAll").textContent=C.length;
+const map=$("map");
+map.insertAdjacentHTML("beforeend",C.map((c,i)=>`<button class="hot" type="button" data-i="${i}" style="left:${c.x}%;top:${c.y}%;--d:${(i*.37)%2.6}s" aria-label="${c.n}: ${c.t}"></button>`).join(""));
+const hots=[...map.querySelectorAll(".hot")];
+$("dots").innerHTML=C.map(()=>"<i></i>").join("");
+const dots=[...$("dots").children];
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem("aseelSeen")||"[]"))}catch(e){}
+const panel=$("panel"),pb=$("pbody");let cur=-1,lbList=[],lbI=0,celebrated=false;
+
+const intro=()=>{panel.classList.add("isintro");panel.classList.remove("open");pb.innerHTML=`<div class="intro fade"><p style="font-family:Nunito,sans-serif;color:var(--blush);font-weight:800;font-size:13px;margin:0 0 6px">Ismailia · 26 November 2025 · 10:00 AM</p><h2 style="font-size:clamp(30px,3.4vw,42px)">The sky the morning <span class="script" style="font-size:1.25em;line-height:.9;white-space:nowrap">Aseel arrived</span></h2><p style="margin-top:14px">Every constellation above Ismailia that morning is keeping a little piece of her first year. Tap the glowing stars to find them all.</p><p class="ar">كل سنة وانتي طيبة يا أسيل</p><button class="btn gold" type="button" id="start">&#10022; Start with the North Star</button></div>`;$("start").onclick=()=>open(0)};
+const refresh=()=>{hots.forEach((h,i)=>{h.classList.toggle("seen",seen.has(i));h.classList.toggle("on",i===cur)});dots.forEach((d,i)=>d.classList.toggle("on",seen.has(i)));$("nSeen").textContent=seen.size};
+function open(i){cur=(i+C.length)%C.length;const c=C[cur];seen.add(cur);try{localStorage.setItem("aseelSeen",JSON.stringify([...seen]))}catch(e){}
+ panel.classList.remove("isintro");panel.classList.add("open");
+ lbList=c.p;
+ pb.innerHTML=`<div class="fade"><p class="kick">${c.n}</p><span class="script">${c.t}</span><p class="msg">${c.m}</p><p class="fact">${c.f}</p>
+ <div class="photos${c.many?" many":""}">${c.p.map((id,j)=>`<button class="ph" type="button" data-j="${j}"><img src="${thumb(id)}" alt="${byId[id][3]}" loading="lazy">${c.many?`<span>${age(byId[id][0])}</span>`:""}</button>`).join("")}</div>
+ <div class="nav2"><button class="btn" type="button" id="pPrev">&#8249; Previous</button><button class="btn" type="button" id="pNext">Next star &#8250;</button></div>
+ ${seen.size===C.length?`<div class="done">You found every star. Happy 1st birthday, Aseel! &#10022;</div>`:""}</div>`;
+ $("pPrev").onclick=()=>{stopTour();open(cur-1)};$("pNext").onclick=()=>{stopTour();open(cur+1)};
+ panel.scrollTop=0;refresh();
+ if(seen.size===C.length&&!celebrated){celebrated=true;burst()}}
+map.addEventListener("click",e=>{const h=e.target.closest(".hot");if(h){stopTour();open(+h.dataset.i)}});
+pb.addEventListener("click",e=>{const b=e.target.closest(".ph");if(b)openLb(+b.dataset.j,b)});
+$("x").onclick=()=>{panel.classList.remove("open");cur=-1;refresh();stopTour()};
+
+/* tour */
+let tT=null;const stopTour=()=>{clearInterval(tT);tT=null;$("tour").innerHTML="&#10022; Take the tour"};
+$("tour").onclick=()=>{if(tT){stopTour();return}startMusic();open(cur<0?0:cur);$("tour").innerHTML="&#10074;&#10074; Pause tour";tT=setInterval(()=>{if(cur===C.length-1){stopTour();return}open(cur+1)},8000)};
+
+/* lightbox */
+const lb=$("lb");let lastF=null;
+const lbShow=j=>{lbI=(j+lbList.length)%lbList.length;const p=byId[lbList[lbI]];$("lbImg").src=full(p[1]);$("lbImg").alt=p[3];$("lbCap").textContent=p[3];$("lbDate").textContent=fmt(p[2])+" · "+age(p[0])};
+const openLb=(j,el)=>{lastF=el;lbShow(j);lb.classList.add("on");$("lc").focus()};
+const closeLb=()=>{lb.classList.remove("on");lastF&&lastF.focus()};
+$("lc").onclick=closeLb;$("lp").onclick=()=>lbShow(lbI-1);$("ln").onclick=()=>lbShow(lbI+1);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+document.addEventListener("keydown",e=>{if(lb.classList.contains("on")){if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")lbShow(lbI-1);if(e.key==="ArrowRight")lbShow(lbI+1);return}
+ if(cur>=0){if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1);if(e.key==="Escape")$("x").click()}});
+
+/* music */
+const NF={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+const TUNE=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];
+let ac=null,nodes=[],loopT=null,audioEl=null,playing=false;
+const tone=(f,t,v)=>{for(const [m,g] of [[1,v],[2,v*.25],[3,v*.08]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+1.7);nodes.push(o)}};
+const boxRound=()=>{const beat=.5;let t=ac.currentTime+.08;for(const [n,d] of TUNE){tone(NF[n],t,.18);t+=d*beat}loopT=setTimeout(()=>{nodes=[];if(playing)boxRound()},(t-ac.currentTime+beat*3)*1000)};
+const setBtn=()=>{$("song").innerHTML=playing?"&#10074;&#10074; Music":"&#9835; Music";$("song").setAttribute("aria-pressed",playing)};
+async function startMusic(){if(playing)return;playing=true;setBtn();if(audioEl){try{await audioEl.play()}catch(e){playing=false;setBtn()}return}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();boxRound()}catch(e){playing=false;setBtn()}}
+function stopMusic(){playing=false;setBtn();if(audioEl)audioEl.pause();clearTimeout(loopT);nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes=[]}
+$("song").onclick=()=>playing?stopMusic():startMusic();
+const clean=n=>n.replace(/\.[^.]+$/,"").replace(/_/g," ").slice(0,60);
+const useBlob=(b,n)=>{const was=playing;stopMusic();audioEl=new Audio(URL.createObjectURL(b));audioEl.loop=true;$("songName").textContent="Song: "+clean(n);if(was)startMusic()};
+$("pick").onclick=()=>$("file").click();
+const DB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open("aseelsky",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=no}catch(e){no(e)}});
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;useBlob(f,f.name);startMusic();try{const db=await DB();db.transaction("s","readwrite").objectStore("s").put({blob:f,name:f.name},"song")}catch(e){}};
+(async()=>{try{const db=await DB();const q=db.transaction("s").objectStore("s").get("song");q.onsuccess=()=>{if(q.result)useBlob(q.result.blob,q.result.name)}}catch(e){}})();
+
+/* twinkling background + shooting star */
+const bg=$("bgstars"),bx=bg.getContext("2d");let S=[];
+const sizeBg=()=>{const r=devicePixelRatio||1;bg.width=innerWidth*r;bg.height=innerHeight*r;S=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,r:(Math.random()*1.2+.3)*r,p:Math.random()*6.3,s:.5+Math.random()*1.5}))};
+sizeBg();addEventListener("resize",sizeBg);
+let shoot=null;
+const drawBg=t=>{bx.clearRect(0,0,bg.width,bg.height);for(const s of S){const a=reduce?.6:.35+.45*Math.sin(t/1000*s.s+s.p)**2;bx.fillStyle=`rgba(246,234,216,${a})`;bx.beginPath();bx.arc(s.x,s.y,s.r,0,7);bx.fill()}
+ if(!reduce){if(!shoot&&Math.random()<.003)shoot={x:Math.random()*bg.width*.7,y:Math.random()*bg.height*.4,l:0};
+  if(shoot){shoot.l+=14;const g=bx.createLinearGradient(shoot.x+shoot.l-120,shoot.y+(shoot.l-120)*.45,shoot.x+shoot.l,shoot.y+shoot.l*.45);g.addColorStop(0,"rgba(233,201,143,0)");g.addColorStop(1,"rgba(255,245,225,.9)");bx.strokeStyle=g;bx.lineWidth=2*(devicePixelRatio||1);bx.beginPath();bx.moveTo(shoot.x+shoot.l-120,shoot.y+(shoot.l-120)*.45);bx.lineTo(shoot.x+shoot.l,shoot.y+shoot.l*.45);bx.stroke();if(shoot.l>bg.width*.5)shoot=null}}
+ requestAnimationFrame(drawBg)};
+requestAnimationFrame(drawBg);
+
+/* confetti (gold stars) */
+const cv=$("conf"),cx=cv.getContext("2d");let parts=[],run=false;
+const star=(c,r)=>{c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill()};
+function burst(){if(reduce)return;const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;for(let i=0;i<180;i++)parts.push({x:cv.width*Math.random(),y:-40*r*Math.random(),vx:(Math.random()-.5)*4*r,vy:(1.5+Math.random()*4)*r,s:(4+Math.random()*7)*r,a:Math.random()*6,c:["#e9c98f","#f2a7bf","#fff3dc","#c9a35f"][i%4]});if(!run){run=true;requestAnimationFrame(tick)}}
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+30);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.a+=.05;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;star(cx,p.s);cx.restore()}if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}};
+
+intro();refresh();
+}
+</script>
+</body>
+</html>

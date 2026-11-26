@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aseel's 1st Birthday</title>
+<style>
+@font-face{font-family:"Playpen Sans";src:url(fonts/Playpen.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Nunito";src:url(fonts/Nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Reem Kufi Fun";src:url(fonts/Reem.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* VOICE: joyful, tender family keepsake that parents proudly share
+   IDEA: a wrapped birthday gift that opens into her first-year photo album
+   PICTURE: gift box reveal, then polaroid fan + cake with a real candle; "watch her grow" scrubber of 13 faces
+   COLOUR and TYPE: blush field, berry ink, sunny yellow and mint confetti; Playpen Sans titles, Nunito body, Reem Kufi Fun Arabic
+   LAYOUT: gift cover → hero → grow scrubber → moments carousel → monthly album → cinema slideshow → letter */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbe3e8,#2a1420);--page:light-dark(#fff6f4,#361a29);--ink:light-dark(#4a1030,#fbe3ea);
+--soft:light-dark(#8a4a66,#d9a9bd);--berry:light-dark(#b0215f,#ff8fb8);--berryD:#b0215f;--sun:#ffc93c;--mint:#7fd1c2;--paper:#fffdfb;--pink:#f7a8c0;
+--shadow:light-dark(rgba(90,20,50,.18),rgba(0,0,0,.45));--line:light-dark(#f3b8c8,#5a2a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playpen Sans",cursive;line-height:1.08;text-wrap:balance;margin:0}
+.ar{font-family:"Reem Kufi Fun",sans-serif;direction:rtl}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-weight:800;color:var(--berry);margin:0 0 8px;font-size:17px}
+.h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:10px}
+.sub{color:var(--soft);margin:0 0 24px;max-width:58ch}
+button{font:inherit}
+.btn{font:800 16px Nunito;border:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;background:var(--berryD);color:#fff;box-shadow:0 8px 20px var(--shadow);display:inline-flex;align-items:center;gap:8px}
+.btn.sun{background:var(--sun);color:#4a1030}.btn.ghost{background:var(--page);color:var(--ink)}
+.btn:focus-visible,.card:focus-visible,.icon:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* gift cover */
+.gift{position:fixed;inset:0;z-index:80;background:radial-gradient(90% 70% at 50% 40%,#ffd6e1,#f7a8c0 70%,#e98aaa);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .8s,visibility .8s}
+.gift.gone{opacity:0;visibility:hidden}
+.gift p{margin:0;color:#6b2846;font-weight:800;font-size:18px}
+.gift h1{color:#4a1030;font-size:clamp(34px,7vw,64px)}
+.box{width:min(240px,56vw);cursor:pointer;background:none;border:0;padding:0}
+.box svg{width:100%;height:auto;overflow:visible;display:block}
+.box #lid{transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.box:hover #lid{transform:translateY(-8px) rotate(-3deg)}
+.gift.open #lid{transform:translate(60px,-260px) rotate(30deg)}
+.box{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.gift small{color:#6b2846;opacity:.8}
+.skip{background:none;border:0;color:#6b2846;text-decoration:underline;cursor:pointer;min-height:44px;font-weight:700}
+/* hero */
+.hero{background:radial-gradient(110% 80% at 85% 0%,light-dark(#ffd1dc,#4b2035),transparent 60%),var(--bg);padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,80px);font-weight:800}
+.hero h1 .one{display:inline-block;color:var(--berry);font-size:1.4em;line-height:.8;transform:rotate(-6deg)}
+.hero .ar.big{font-size:clamp(22px,2.8vw,32px);color:var(--berry);margin:16px 0 6px}
+.lead{color:var(--soft);max-width:46ch;margin:6px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px;max-width:520px}
+.stat{background:var(--page);border-radius:18px;padding:10px 12px;box-shadow:0 6px 18px var(--shadow);text-align:center}
+.stat b{display:block;font-family:"Playpen Sans";font-size:clamp(22px,2.6vw,30px);color:var(--berry);line-height:1.15}
+.stat span{font-size:13px;color:var(--soft);font-weight:700}
+.stage{position:relative;aspect-ratio:1/1;max-width:580px;width:100%;justify-self:center}
+.pol{position:absolute;background:var(--paper);padding:10px 10px 40px;border-radius:4px;box-shadow:0 16px 34px var(--shadow);width:46%;margin:0;transition:transform .5s}
+.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pol i{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 15px "Playpen Sans";color:#6b2846;font-style:normal}
+.tape{position:absolute;top:-12px;left:50%;width:74px;height:24px;margin-left:-37px;background:rgba(255,201,60,.75);transform:rotate(-4deg);border-radius:2px}
+.s1{left:1%;top:10%;transform:rotate(-9deg)}.s2{left:51%;top:2%;transform:rotate(7deg)}.s3{left:24%;top:33%;transform:rotate(-1deg);z-index:2;width:50%}
+.stage:hover .s1{transform:rotate(-13deg) translateX(-8px)}.stage:hover .s2{transform:rotate(11deg) translateX(8px)}
+.cake{position:absolute;right:-2%;bottom:-2%;width:31%;z-index:3}
+.cake svg{width:100%;height:auto;display:block;overflow:visible}
+#flame{transform-origin:60px 40px;animation:flick 1.1s ease-in-out infinite alternate}
+.out #flame{opacity:0;transition:opacity .4s}
+#smoke{opacity:0}.out #smoke{animation:smoke 2s ease-out}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.08) rotate(3deg)}}
+.wish{min-height:1.6em;margin:10px 0 0;font-weight:800;color:var(--berry)}
+.songrow{margin-top:12px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--berry);font-weight:800;text-decoration:underline;cursor:pointer;min-height:32px}
+/* grow */
+.grow{background:var(--page)}
+.grow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:0 24px 50px var(--shadow);border:10px solid var(--paper)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s}
+.frame .tag{position:absolute;left:14px;bottom:14px;background:var(--berryD);color:#fff;border-radius:999px;padding:8px 16px;font:800 17px Nunito;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.big-age{font-family:"Playpen Sans";font-size:clamp(44px,6vw,72px);color:var(--berry);line-height:1;margin:10px 0 4px}
+.big-month{font-weight:800;color:var(--soft);font-size:19px;margin:0 0 22px}
+input[type=range]{width:100%;accent-color:var(--berryD);height:44px;cursor:pointer}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);font-weight:700;margin:-4px 2px 18px}
+/* moments */
+.moments{background:var(--bg)}
+.mrow{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 26px;scrollbar-width:thin}
+.moment{flex:0 0 min(320px,78vw);scroll-snap-align:start;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:0 14px 30px var(--shadow);color:#4a1030;cursor:zoom-in;border:0;padding:0;text-align:start}
+.moment img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.moment div{padding:14px 18px 18px}
+.moment b{display:block;font:800 21px/1.2 "Playpen Sans";margin-bottom:4px}
+.moment span{font-size:14px;color:#8a4a66;font-weight:700}
+.rowctl{display:flex;gap:10px;justify-content:flex-end;margin-top:-4px}
+.icon{width:48px;height:48px;border-radius:50%;border:0;background:var(--page);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 6px 14px var(--shadow)}
+/* album */
+.album{background:var(--page)}
+.nav{position:sticky;top:0;z-index:20;background:var(--page);display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:0 -2px;scrollbar-width:none}
+.chip{flex:none;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;min-height:44px;display:flex;align-items:center}
+.chip:hover{background:var(--sun);color:#4a1030}
+.chap{padding:30px 0 6px;border-top:2px dashed var(--line);margin-top:20px}
+.chap header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
+.chap h3{font-size:clamp(26px,3.2vw,36px);color:var(--berry)}
+.chap header span{color:var(--soft);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,42vw),1fr));gap:clamp(14px,3vw,32px)}
+.card{all:unset;cursor:zoom-in;background:var(--paper);padding:8px 8px 12px;border-radius:4px;box-shadow:0 10px 24px var(--shadow);transition:transform .25s}
+.card:nth-child(3n+1){transform:rotate(-2deg)}.card:nth-child(3n+2){transform:rotate(1.7deg)}.card:nth-child(3n){transform:rotate(-.5deg)}
+.card:hover{transform:rotate(0) scale(1.04)}
+.card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:#f3dbe2}
+.card.wide img{aspect-ratio:4/3}
+.card p{margin:9px 2px 0;font:600 15px/1.35 "Playpen Sans";color:#6b2846;text-align:center}
+/* cinema cta */
+.cta{background:linear-gradient(135deg,#b0215f,#7a1342);color:#fff;text-align:center}
+.cta h2{font-size:clamp(32px,5vw,56px);margin-bottom:12px}
+.cta p{opacity:.9;margin:0 auto 26px;max-width:52ch}
+.cta .btns{justify-content:center}
+/* letter */
+.letter{background:var(--bg)}
+.paperl{max-width:760px;margin:0 auto;background:var(--paper);color:#4a1030;border-radius:8px;padding:clamp(28px,5vw,56px);box-shadow:0 20px 50px var(--shadow);position:relative;text-align:center}
+.paperl:before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;margin-left:-60px;background:rgba(255,201,60,.75);transform:rotate(-2deg)}
+.paperl h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:18px;color:#b0215f}
+.paperl p{margin:0 0 14px;font-size:18px}
+.paperl .ar{font-size:clamp(24px,3vw,32px);margin:22px 0 6px;color:#b0215f}
+.sig{font:600 22px "Playpen Sans";margin-top:20px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:26px 16px 40px;background:var(--bg)}
+/* overlays */
+.lb,.cin{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lb{background:rgba(30,8,20,.94)}
+.lb.on,.cin.on{display:flex}
+.lb img{max-width:min(92vw,900px);max-height:74vh;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lb p{color:#fff;font:600 19px "Playpen Sans";margin:14px 0 4px;text-align:center}
+.lb small{color:#f7c6d6;font-size:14px;font-weight:700}
+.ctl{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.ctl button{font:800 16px Nunito;background:#fff;color:#4a1030;border:0;border-radius:999px;min-width:48px;min-height:48px;padding:0 18px;cursor:pointer}
+.cin{background:#1a0710;padding:0;overflow:hidden}
+.cin .bgblur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transition:background-image .8s}
+.slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1s}
+.slot.show{opacity:1}
+.slot img{max-width:min(92vw,820px);max-height:72vh;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.slot.show img{animation:kb 5s ease-out forwards}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.07)}}
+.cap{position:absolute;left:0;right:0;bottom:max(96px,11vh);text-align:center;color:#fff;padding:0 20px;z-index:3}
+.cap b{display:block;font:800 clamp(22px,3vw,34px)/1.2 "Playpen Sans";text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.cap span{color:#ffd6e2;font-weight:800;font-size:15px}
+.cin .ctl{position:absolute;bottom:22px;left:0;right:0;z-index:4}
+.cin .ctl button{background:rgba(255,255,255,.92)}
+.prog{position:absolute;top:0;left:0;height:5px;background:var(--sun);z-index:4;transition:width .3s}
+.mcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;opacity:0;transition:opacity .7s;pointer-events:none}
+.mcard.show{opacity:1}
+.mcard em{font-style:normal;color:#ffd6e2;font-weight:800}
+.mcard strong{font:800 clamp(52px,9vw,110px)/1 "Playpen Sans";color:#fff}
+.mcard span{margin-top:14px;background:#b0215f;color:#fff;border-radius:999px;padding:8px 20px;font-weight:800}
+canvas#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+@media(max-width:760px){.hero .wrap,.grow .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;max-width:430px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-label="Birthday surprise">
+ <p>Aseel turns one today</p>
+ <h1>Tap the gift</h1>
+ <button class="box" id="boxBtn" type="button" aria-label="Open the gift">
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+   <ellipse cx="100" cy="192" rx="80" ry="8" fill="rgba(90,20,50,.2)"/>
+   <rect x="28" y="88" width="144" height="100" rx="8" fill="#b0215f"/>
+   <rect x="28" y="88" width="144" height="18" fill="#8c1649"/>
+   <rect x="90" y="88" width="20" height="100" fill="#ffc93c"/>
+   <g id="lid"><rect x="18" y="62" width="164" height="32" rx="8" fill="#c9327a"/><rect x="90" y="62" width="20" height="32" fill="#ffc93c"/>
+    <path d="M100 62c-30-34-58-20-46-4 8 10 30 6 46 4zM100 62c30-34 58-20 46-4-8 10-30 6-46 4z" fill="#ffc93c" stroke="#e0a91c" stroke-width="3"/><circle cx="100" cy="60" r="9" fill="#e0a91c"/></g>
+  </svg>
+ </button>
+ <small>Turn your sound on</small>
+ <button class="skip" id="skip" type="button">Skip to the album</button>
+</div>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">26 November 2025 → 26 November 2026</p>
+   <h1>Happy <span class="one">1</span>st birthday, Aseel</h1>
+   <p class="ar big">كل سنة وانتي طيبة يا أسيل يا حبيبة بابا وماما</p>
+   <p class="lead">One whole year of tiny fists, big brown eyes and the biggest laugh in the house. Here is her first year, month by month.</p>
+   <div class="stats">
+    <div class="stat"><b id="days">365</b><span>days of her</span></div>
+    <div class="stat"><b>12</b><span>months</span></div>
+    <div class="stat"><b id="nphotos">52</b><span>snapshots</span></div>
+    <div class="stat"><b>1</b><span>big smile</span></div>
+   </div>
+   <div class="btns">
+    <button class="btn" id="blow" type="button">Blow out the candle</button>
+    <button class="btn sun" id="song" type="button" aria-pressed="false">&#9835; Play her song</button>
+   </div>
+   <p class="wish" id="wish" aria-live="polite"></p>
+   <div class="songrow"><span id="songName">Playing: music-box Happy Birthday</span><button class="linkbtn" id="pick" type="button">Use a song from this phone</button><input type="file" id="file" accept="audio/*" hidden></div>
+  </div>
+  <div class="stage" id="stage">
+   <figure class="pol s1"><span class="tape"></span><img src="img/t/p02.jpg" alt="Newborn in a pink Lovely Sweetheart outfit"><i>day one</i></figure>
+   <figure class="pol s2"><span class="tape"></span><img src="img/t/p17.jpg" alt="Laughing in a white sun hat"><i>Eid smiles</i></figure>
+   <figure class="pol s3"><span class="tape"></span><img src="img/t/p52.jpg" alt="Big smile in a patterned chair"><i>one year old!</i></figure>
+   <div class="cake" aria-hidden="true">
+    <svg viewBox="0 0 120 150">
+     <ellipse cx="60" cy="142" rx="56" ry="7" fill="rgba(0,0,0,.15)"/>
+     <rect x="10" y="88" width="100" height="52" rx="10" fill="#f7a8c0"/>
+     <rect x="10" y="88" width="100" height="16" rx="8" fill="#fff2f6"/>
+     <path d="M14 102q8 10 16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#fff2f6" stroke-width="6" stroke-linecap="round"/>
+     <circle cx="30" cy="122" r="4" fill="#ffc93c"/><circle cx="60" cy="126" r="4" fill="#ffc93c"/><circle cx="90" cy="122" r="4" fill="#ffc93c"/>
+     <rect x="54" y="48" width="12" height="42" rx="3" fill="#b0215f"/>
+     <path d="M54 58l12-6M54 70l12-6M54 82l12-6" stroke="#ffd3e0" stroke-width="3"/>
+     <g id="flame"><path d="M60 14c8 10 10 18 6 26a7 7 0 0 1-12 0c-4-8-2-16 6-26z" fill="#ffc93c"/><path d="M60 26c3 5 4 9 2 13a3 3 0 0 1-4 0c-2-4-1-8 2-13z" fill="#ff7a3c"/></g>
+     <path id="smoke" d="M60 40q-6-8 0-16t0-16" fill="none" stroke="#c9b6bf" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band grow" id="grow">
+ <div class="wrap">
+  <div class="frame" id="frame"><span class="tag" id="tag">Newborn</span></div>
+  <div>
+   <p class="eyebrow">Watch her grow</p>
+   <h2 class="h2">From day one to one year, in one slide</h2>
+   <p class="sub">Drag the slider and watch twelve months happen in a few seconds.</p>
+   <p class="big-age" id="gAge">Newborn</p>
+   <p class="big-month" id="gMonth">November 2025</p>
+   <label for="gr" class="sr" style="position:absolute;left:-9999px">Month</label>
+   <input type="range" id="gr" min="0" max="12" step="0.01" value="0">
+   <div class="ticks"><span>Day one</span><span>6 months</span><span>One year</span></div>
+   <button class="btn" id="gPlay" type="button">&#9654; Play the year</button>
+  </div>
+ </div>
+</section>
+
+<section class="band moments" id="moments">
+ <div class="wrap">
+  <p class="eyebrow">Moments we'll never forget</p>
+  <h2 class="h2">Her year's greatest hits</h2>
+  <div class="mrow" id="mrow"></div>
+  <div class="rowctl"><button class="icon" id="mPrev" type="button" aria-label="Previous moments">&#8249;</button><button class="icon" id="mNext" type="button" aria-label="Next moments">&#8250;</button></div>
+ </div>
+</section>
+
+<section class="band cta">
+ <div class="wrap">
+  <h2>Sit back and watch her year</h2>
+  <p>A full-screen slideshow of every photo, month by month, with her song playing.</p>
+  <div class="btns"><button class="btn sun" id="cinBtn" type="button">&#9654; Play the slideshow</button><a class="btn ghost" style="text-decoration:none;color:#4a1030;background:#fff6f4" href="sky/">&#10022; See the sky she was born under</a></div>
+ </div>
+</section>
+
+<section class="band album" id="album">
+ <div class="wrap">
+  <p class="eyebrow">The whole album</p>
+  <h2 class="h2">Every month of her first year</h2>
+  <p class="sub">Tap any photo to see it big.</p>
+  <nav class="nav" id="nav" aria-label="Months"></nav>
+  <div id="chapters"></div>
+ </div>
+</section>
+
+<section class="band letter">
+ <div class="paperl">
+  <h2>To our Aseel</h2>
+  <p>A year ago you arrived and rearranged everything, in the best way. You came to Mama's graduation in your own little gown, celebrated Eid in a sun hat, and laughed at bubbles, beach loungers, sunrises by the sea and a horse on the beach.</p>
+  <p>You stood up tall all by yourself, and you've been lifting us up all year.</p>
+  <p>May every year bring you as much joy as you have brought us.</p>
+  <p class="ar">ربنا يحفظك ويخليكي لينا ويجعلك قرة عين</p>
+  <p class="sig">With all our love,<br>Baba &amp; Mama</p>
+ </div>
+</section>
+<footer>Made with love for Aseel's first birthday · 26 November 2026 · <a href="sky/" style="color:var(--berry)">Aseel's sky</a></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+ <img id="lbImg" alt="">
+ <p id="lbCap"></p><small id="lbDate"></small>
+ <div class="ctl"><button type="button" id="prev" aria-label="Previous">&#8249;</button><button type="button" id="close">Close</button><button type="button" id="next" aria-label="Next">&#8250;</button></div>
+</div>
+
+<div class="cin" id="cin" role="dialog" aria-modal="true" aria-label="Slideshow">
+ <div class="bgblur" id="cBg"></div>
+ <div class="prog" id="cProg"></div>
+ <div class="slot" id="slotA"><img alt=""></div><div class="slot" id="slotB"><img alt=""></div>
+ <div class="mcard" id="mcard"><em id="mcY"></em><strong id="mcM"></strong><span id="mcA"></span></div>
+ <div class="cap" id="cCap"><b></b><span></span></div>
+ <div class="ctl"><button type="button" id="cPrev" aria-label="Previous">&#8249;</button><button type="button" id="cPause">Pause</button><button type="button" id="cNext" aria-label="Next">&#8250;</button><button type="button" id="cClose">Close</button></div>
+</div>
+
+<script>
+{
+const P=[
+ ["2025-11","p01","2025-11-26","Day one — the three of us"],
+ ["2025-11","p02","2025-11-26","Lovely Sweetheart, hours old"],
+ ["2025-12","p03","2025-12-26","One month old — eyes wide open"],
+ ["2026-01","p04","2026-01-19","The first real smiles"],
+ ["2026-01","p05","2026-01-23","Cozy and curious"],
+ ["2026-02","p06","2026-02-14","Mama's graduation day — in her own little gown",1],
+ ["2026-02","p07","2026-02-14","Laughing so hard"],
+ ["2026-02","p08","2026-02-14","Giggles with Mama"],
+ ["2026-02","p09","2026-02-14","Best audience in the room"],
+ ["2026-02","p10","2026-02-27","Kicking and grinning",0,1],
+ ["2026-02","p11","2026-02-27","Starfish mode",0,1],
+ ["2026-03","p12","2026-03-24","Out with Mama, matching outfits"],
+ ["2026-04","p13","2026-04-29","Bedtime? Not yet!"],
+ ["2026-05","p14","2026-05-27","Eid eve, in flowers"],
+ ["2026-05","p15","2026-05-27","Eid al-Adha, all three of us"],
+ ["2026-05","p16","2026-05-27","Eid bubbles (not convinced yet)"],
+ ["2026-05","p17","2026-05-27","Sun hat, sunshine smile"],
+ ["2026-06","p18","2026-06-28","Party dress, serious face"],
+ ["2026-06","p19","2026-06-28","…and then the smile"],
+ ["2026-07","p20","2026-07-05","By the river, first teeth showing"],
+ ["2026-07","p21","2026-07-05","Cheek to cheek with Mama"],
+ ["2026-07","p22","2026-07-05","Bow on, golden hour"],
+ ["2026-07","p23","2026-07-05","Fist up for the family selfie",0,1],
+ ["2026-07","p24","2026-07-05","Riverside sunset, all three of us",0,1],
+ ["2026-07","p25","2026-07-11","Train ride in her sun hat"],
+ ["2026-08","p26","2026-08-08","Unicorn swimsuit, beach-ready"],
+ ["2026-08","p27","2026-08-08","Lounger laughs"],
+ ["2026-08","p28","2026-08-08","Family day on the sand"],
+ ["2026-08","p29","2026-08-08","Under the date palms"],
+ ["2026-08","p30","2026-08-09","Sunrise by the sea"],
+ ["2026-08","p31","2026-08-09","Lifted up to meet the sun"],
+ ["2026-08","p32","2026-08-09","Giggles on Mama's lap"],
+ ["2026-08","p33","2026-08-09","Sunglasses? Not on my face"],
+ ["2026-08","p34","2026-08-09","Pink sunglasses, big laughs"],
+ ["2026-08","p35","2026-08-09","Held high under the bougainvillea"],
+ ["2026-08","p36","2026-08-09","Up on Mama's shoulder",0,1],
+ ["2026-08","p37","2026-08-09","Poolside with Mama"],
+ ["2026-08","p38","2026-08-27","Ruffles and big brown eyes"],
+ ["2026-09","p39","2026-09-06","Boat ride on the river"],
+ ["2026-09","p40","2026-09-06","Sailing into the sunset",0,1],
+ ["2026-09","p41","2026-09-13","Standing tall on the sofa"],
+ ["2026-09","p42","2026-09-27","Life is good, and she agrees"],
+ ["2026-10","p43","2026-10-17","All dressed up for an evening party"],
+ ["2026-10","p44","2026-10-24","Train-ride giggles with Mama"],
+ ["2026-10","p45","2026-10-24","Watching the waves with Mama"],
+ ["2026-10","p46","2026-10-24","Beach nap, horse included"],
+ ["2026-10","p47","2026-10-24","By the sea with Baba"],
+ ["2026-10","p48","2026-10-24","Baba's girl, all smiles"],
+ ["2026-11","p49","2026-11-14","Night out in plaid"],
+ ["2026-11","p50","2026-11-15","High above the Nile in Cairo"],
+ ["2026-11","p51","2026-11-15","Lunch date, all three of us"],
+ ["2026-11","p52","2026-11-15","Queen of the patterned chair"]
+];
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+const age=k=>{const [y,m]=k.split("-").map(Number);const n=(y-2025)*12+(m-11);return n===0?"Newborn":n===1?"1 month old":n===12?"One year old!":n+" months old"};
+const mname=k=>{const [y,m]=k.split("-");return MN[m-1]+" "+y};
+const fmt=d=>{const [y,m,dd]=d.split("-").map(Number);return dd+" "+MN[m-1]+" "+y};
+const full=id=>"img/"+id+".jpg",thumb=id=>"img/t/"+id+".jpg";
+$("nphotos").textContent=P.length;
+const d=Math.floor((new Date()-new Date(2025,10,26))/864e5);$("days").textContent=d>365?d:365;
+
+/* ---------- music: music box or a song chosen from this device ---------- */
+const NF={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+const TUNE=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];
+let ac=null,nodes=[],loopT=null,audioEl=null,playing=false;
+const tone=(f,t,v)=>{for(const [m,g] of [[1,v],[2,v*.25],[3,v*.08]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+1.5);nodes.push(o)}};
+const boxRound=()=>{const beat=.45;let t=ac.currentTime+.08;for(const [n,dd] of TUNE){tone(NF[n],t,.2);t+=dd*beat}loopT=setTimeout(()=>{nodes=[];if(playing)boxRound()},(t-ac.currentTime+beat*2)*1000)};
+const setBtn=()=>{$("song").innerHTML=playing?"&#10074;&#10074; Pause song":"&#9835; Play her song";$("song").setAttribute("aria-pressed",playing)};
+async function startMusic(){if(playing)return;playing=true;setBtn();
+ if(audioEl){try{await audioEl.play()}catch(e){playing=false;setBtn()}return}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();boxRound()}catch(e){playing=false;setBtn()}}
+function stopMusic(){playing=false;setBtn();if(audioEl)audioEl.pause();clearTimeout(loopT);nodes.forEach(o=>{try{o.stop()}catch(e){}});nodes=[]}
+$("song").onclick=()=>playing?stopMusic():startMusic();
+const useBlob=(blob,name)=>{const was=playing;stopMusic();audioEl=new Audio(URL.createObjectURL(blob));audioEl.loop=true;$("songName").textContent="Playing: "+name;if(was)startMusic()};
+$("pick").onclick=()=>$("file").click();
+const DB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open("bday1",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>ok(r.result);r.onerror=no}catch(e){no(e)}});
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;useBlob(f,f.name.replace(/\.[^.]+$/,"").replace(/_/g," ").slice(0,60));startMusic();
+ try{const db=await DB();db.transaction("s","readwrite").objectStore("s").put({blob:f,name:f.name},"song")}catch(e){}};
+(async()=>{try{const db=await DB();const q=db.transaction("s").objectStore("s").get("song");q.onsuccess=()=>{if(q.result)useBlob(q.result.blob,q.result.name.replace(/\.[^.]+$/,"").replace(/_/g," ").slice(0,60))}}catch(e){}})();
+
+/* ---------- confetti ---------- */
+const cv=$("conf"),cx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let parts=[],run=false;const cols=["#ffc93c","#b0215f","#f7a8c0","#ffffff","#7fd1c2"];
+const burst=(n=200)=>{if(reduce)return;const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;
+ for(let i=0;i<n;i++)parts.push({x:cv.width*(.1+.8*Math.random()),y:-30*Math.random()*r,vx:(Math.random()-.5)*7*r,vy:(2+Math.random()*5)*r,s:(4+Math.random()*7)*r,a:Math.random()*6,c:cols[i%5],o:Math.random()<.3});
+ if(!run){run=true;requestAnimationFrame(tick)}};
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+30);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.995;p.a+=.12;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;if(p.o){cx.beginPath();cx.arc(0,0,p.s/2,0,7);cx.fill()}else cx.fillRect(-p.s,-p.s/3,p.s*2,p.s*.7);cx.restore()}
+ if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}};
+
+/* ---------- gift ---------- */
+const gift=$("gift");
+const openGift=music=>{gift.classList.add("open");if(music)startMusic();setTimeout(()=>{burst(260);gift.classList.add("gone")},music?550:0);document.body.style.overflow=""};
+document.body.style.overflow="hidden";
+$("boxBtn").onclick=()=>openGift(true);$("skip").onclick=()=>openGift(false);
+
+/* ---------- candle ---------- */
+$("blow").onclick=()=>{const st=$("stage");if(st.classList.toggle("out")){$("blow").textContent="Light it again";$("wish").textContent="Wish made! كل سنة وانتي طيبة";burst(220)}else{$("blow").textContent="Blow out the candle";$("wish").textContent=""}};
+
+/* ---------- grow ---------- */
+const G=[["2025-11","p02"],["2025-12","p03"],["2026-01","p04"],["2026-02","p08"],["2026-03","p12"],["2026-04","p13"],["2026-05","p17"],["2026-06","p19"],["2026-07","p20"],["2026-08","p27"],["2026-09","p42"],["2026-10","p44"],["2026-11","p52"]];
+const fr=$("frame");fr.insertAdjacentHTML("afterbegin",G.map(([k,id])=>`<img src="${full(id)}" alt="Her at ${age(k).toLowerCase()}" loading="lazy">`).join(""));
+const gimgs=[...fr.querySelectorAll("img")];
+const setGrow=v=>{const i=Math.floor(v),f=v-i;gimgs.forEach((im,j)=>{im.style.opacity=j===i?1:(j===i+1?f:0);im.style.zIndex=j===i+1?2:1});
+ const k=G[Math.round(v)][0];$("gAge").textContent=age(k);$("tag").textContent=age(k);$("gMonth").textContent=mname(k)};
+const gr=$("gr");gr.oninput=()=>{stopGrow();setGrow(+gr.value)};setGrow(0);
+let gAnim=null;const stopGrow=()=>{cancelAnimationFrame(gAnim);gAnim=null;$("gPlay").innerHTML="&#9654; Play the year"};
+$("gPlay").onclick=()=>{if(gAnim){stopGrow();return}let v=+gr.value>=12?0:+gr.value,last=performance.now();$("gPlay").innerHTML="&#10074;&#10074; Pause";
+ const step=now=>{v=Math.min(12,v+(now-last)/700);last=now;gr.value=v;setGrow(v);if(v<12)gAnim=requestAnimationFrame(step);else{stopGrow();burst(120)}};gAnim=requestAnimationFrame(step)};
+
+/* ---------- moments ---------- */
+const M=[["p01","Day one","26 Nov 2025 · the three of us"],["p04","Real smiles begin","19 Jan 2026 · 2 months"],["p06","Mama's graduation","14 Feb 2026 · in her own gown"],["p15","Eid al-Adha","27 May 2026 · all dressed up"],["p31","Sunrise by the sea","9 Aug 2026 · 9 months"],["p41","Standing tall","13 Sep 2026 · 9 months"],["p46","A horse on the beach","24 Oct 2026 · napped right through it"],["p50","High above the Nile","15 Nov 2026 · one year old"]];
+const idx=id=>P.findIndex(p=>p[1]===id);
+$("mrow").innerHTML=M.map(([id,t,s])=>`<button class="moment" type="button" data-i="${idx(id)}"><img loading="lazy" src="${thumb(id)}" alt="${t}"><div><b>${t}</b><span>${s}</span></div></button>`).join("");
+$("mrow").addEventListener("click",e=>{const c=e.target.closest(".moment");if(c)openLb(+c.dataset.i,c)});
+const mstep=dir=>{const r=$("mrow");r.scrollBy({left:dir*(r.firstElementChild.offsetWidth+20),behavior:reduce?"auto":"smooth"})};
+$("mPrev").onclick=()=>mstep(-1);$("mNext").onclick=()=>mstep(1);
+
+/* ---------- album ---------- */
+const keys=[...new Set(P.map(p=>p[0]))];
+$("nav").innerHTML=keys.map(k=>{const [y,m]=k.split("-");return `<a class="chip" href="#m${k}">${MN[m-1].slice(0,3)} ${y.slice(2)}</a>`}).join("");
+$("chapters").innerHTML=keys.map(k=>`<section class="chap" id="m${k}"><header><h3>${mname(k)}</h3><span>${age(k)}</span></header><div class="grid">`+
+ P.map((p,i)=>[p,i]).filter(([p])=>p[0]===k).map(([p,i])=>`<button class="card${p[5]?" wide":""}" data-i="${i}" type="button"><img loading="lazy" src="${thumb(p[1])}" alt="${p[3]}"><p>${p[3]}</p></button>`).join("")+`</div></section>`).join("");
+
+/* ---------- lightbox ---------- */
+const lb=$("lb");let cur=0,last=null;
+const show=i=>{cur=(i+P.length)%P.length;const p=P[cur];$("lbImg").src=full(p[1]);$("lbImg").alt=p[3];$("lbCap").textContent=p[3];$("lbDate").textContent=fmt(p[2])+" · "+age(p[0])};
+const openLb=(i,el)=>{last=el;show(i);lb.classList.add("on");$("close").focus()};
+$("chapters").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openLb(+c.dataset.i,c)});
+const closeLb=()=>{lb.classList.remove("on");last&&last.focus()};
+$("close").onclick=closeLb;$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+
+/* ---------- cinema ---------- */
+const cin=$("cin"),SEQ=[];keys.forEach(k=>{SEQ.push({m:k});P.forEach((p,i)=>{if(p[0]===k)SEQ.push({i})})});
+let ci=0,cT=null,paused=false,flip=false,wasPlaying=false;
+const cShow=n=>{ci=Math.max(0,Math.min(SEQ.length-1,n));const s=SEQ[ci];$("cProg").style.width=(ci/(SEQ.length-1)*100)+"%";clearTimeout(cT);
+ if(s.m!==undefined){$("mcY").textContent=s.m.slice(0,4);$("mcM").textContent=MN[s.m.slice(5)-1];$("mcA").textContent=age(s.m);$("mcard").classList.add("show");
+  $("slotA").classList.remove("show");$("slotB").classList.remove("show");$("cCap").style.opacity=0}
+ else{const p=P[s.i];$("mcard").classList.remove("show");flip=!flip;const on=flip?$("slotA"):$("slotB"),off=flip?$("slotB"):$("slotA");
+  const im=on.querySelector("img");im.src=full(p[1]);im.alt=p[3];im.style.animation="none";void im.offsetWidth;im.style.animation="";on.classList.add("show");off.classList.remove("show");
+  $("cBg").style.backgroundImage=`url(${thumb(p[1])})`;$("cCap").style.opacity=1;$("cCap").querySelector("b").textContent=p[3];$("cCap").querySelector("span").textContent=fmt(p[2])+" · "+age(p[0])}
+ if(ci+1<SEQ.length){const n=SEQ[ci+1];if(n.i!==undefined)new Image().src=full(P[n.i][1])}
+ if(!paused)cT=setTimeout(()=>{if(ci+1<SEQ.length)cShow(ci+1);else{burst(260);closeCin()}},s.m!==undefined?2200:4200)};
+const openCin=()=>{wasPlaying=playing;cin.classList.add("on");paused=false;$("cPause").textContent="Pause";cShow(0);startMusic();$("cPause").focus();try{cin.requestFullscreen&&cin.requestFullscreen().catch(()=>{})}catch(e){}};
+const closeCin=()=>{clearTimeout(cT);cin.classList.remove("on");if(!wasPlaying)stopMusic();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}$("cinBtn").focus()};
+$("cinBtn").onclick=openCin;$("cClose").onclick=closeCin;
+$("cPrev").onclick=()=>cShow(ci-1);$("cNext").onclick=()=>cShow(ci+1);
+$("cPause").onclick=()=>{paused=!paused;$("cPause").textContent=paused?"Play":"Pause";if(paused){clearTimeout(cT);stopMusic()}else{startMusic();cShow(ci)}};
+
+document.addEventListener("keydown",e=>{
+ if(cin.classList.contains("on")){if(e.key==="Escape")closeCin();if(e.key==="ArrowLeft")cShow(ci-1);if(e.key==="ArrowRight")cShow(ci+1);return}
+ if(lb.classList.contains("on")){if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)}});
+}
+</script>
+</body>
+</html>
